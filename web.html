@@ -13,7 +13,7 @@
             justify-content: center;
             min-height: 100vh;
             margin: 0;
-            background: #11111b;
+            background: radial-gradient(circle at top, #1e1e2e, #11111b);
             color: #cdd6f4;
         }
         .card {
@@ -24,7 +24,7 @@
             text-align: center;
             width: 360px;
         }
-        h1 { margin: 0 0 4px; font-size: 1.5rem; }
+        h1 { margin: 0 0 4px; font-size: 2rem; letter-spacing: 1px; }
         .sub { font-size: 0.85rem; color: #a6adc8; margin-bottom: 18px; }
         .controls { display: flex; gap: 8px; justify-content: center; margin-bottom: 16px; }
         .diff-btn {
@@ -67,8 +67,8 @@
         }
         .cell:hover:not(:disabled) { background: #45475a; }
         .cell:disabled { cursor: default; }
-        .cell.x { color: #89b4fa; }
-        .cell.o { color: #f38ba8; }
+        .cell.x { color: #89b4fa; text-shadow: 0 0 12px #89b4fa;}
+        .cell.o { color: #f38ba8; text-shadow: 0 0 12px #f38ba8;}
         .cell.win { background: rgba(166, 227, 161, 0.2); border-color: #a6e3a1; }
         .stats {
             font-size: 0.8rem;
@@ -87,18 +87,49 @@
             cursor: pointer;
         }
         #reset-btn:hover { background: #b4befe; }
+        @keyframes pop {
+    0%   { transform: scale(0.3); opacity: 0; }
+    70%  { transform: scale(1.15); }
+    100% { transform: scale(1); opacity: 1; }
+}
+.cell.pop { animation: pop 0.25s ease-out; }
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50%      { transform: scale(1.08); }
+}
+.cell.win { animation: pulse 0.7s ease-in-out 3;
+box-shadow: 0 0 16px rgba(166, 227, 161, 0.6); }
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-8px); }
+    40%, 80% { transform: translateX(8px); }
+}
+.card.shake { animation: shake 0.5s; }
+
+.confetti {
+    position: fixed; top: -20px; width: 10px; height: 14px;
+    pointer-events: none; animation: fall linear forwards;
+}
+@keyframes fall { to { transform: translateY(105vh) rotate(720deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+    .cell, .card { animation: none !important; }
+    .confetti { display: none; }
+}
     </style>
 </head>
 <body>
 
 <div class="card">
     <h1>Tic-Tac-Toe AI</h1>
-    <div class="sub">You: <strong>X</strong> • Minimax AI: <strong>O</strong></div>
+    <div class="sub">You: <strong>X</strong> •  AI: <strong>O</strong></div>
 
     <div class="controls">
-        <button class="diff-btn" id="btn-easy" onclick="setDepth(1, 'btn-easy')">Easy (d=1)</button>
-        <button class="diff-btn" id="btn-med" onclick="setDepth(3, 'btn-med')">Medium (d=3)</button>
-        <button class="diff-btn active" id="btn-hard" onclick="setDepth(9, 'btn-hard')">Hard (d=9)</button>
+        <button class="diff-btn" id="btn-easy" onclick="setDepth(1, 'btn-easy')">Easy</button>
+        <button class="diff-btn" id="btn-med" onclick="setDepth(3, 'btn-med')">Medium</button>
+        <button class="diff-btn active" id="btn-hard" onclick="setDepth(9, 'btn-hard')">Hard</button>
     </div>
 
     <div id="status">Your turn — click a square</div>
@@ -208,6 +239,7 @@
     // --- UI STATE & INTERACTION ---
     let board = createBoard();
     let gameOver = false;
+    let prevBoard = createBoard();
     let searchDepth = 9;
     let winLine = [];
 
@@ -226,9 +258,11 @@
             cell.className = 'cell';
             if (val === 'X') cell.classList.add('x');
             if (val === 'O') cell.classList.add('o');
+            if (val !== ' ' && prevBoard[i] === ' ') cell.classList.add('pop');
             if (winLine.includes(i)) cell.classList.add('win');
             cell.disabled = (val !== ' ' || gameOver);
         }
+        prevBoard = [...board];
     }
 
     function handleClick(pos) {
@@ -249,25 +283,48 @@
         if (res) return finishGame(res);
 
         document.getElementById('status').innerText = 'Your turn (X)';
+        prevBoard = createBoard();
         updateUI();
     }
 
-    function finishGame(res) {
+        function finishGame(res) {
         gameOver = true;
         winLine = res.line;
         const status = document.getElementById('status');
         if (res.winner === 'X') {
             status.innerText = 'You win!';
             status.style.color = '#89b4fa';
+            launchConfetti();
         } else if (res.winner === 'O') {
             status.innerText = 'AI wins!';
             status.style.color = '#f38ba8';
+            shakeCard();
         } else {
             status.innerText = "It's a draw!";
             status.style.color = '#f9e2af';
         }
         updateUI();
     }
+    function launchConfetti() {
+    const colors = ['#89b4fa', '#a6e3a1', '#f9e2af', '#f38ba8', '#cba6f7'];
+    for (let i = 0; i < 60; i++) {
+        const p = document.createElement('div');
+        p.className = 'confetti';
+        p.style.left = Math.random() * 100 + 'vw';
+        p.style.background = colors[i % colors.length];
+        p.style.animationDuration = (2 + Math.random() * 2) + 's';
+        p.style.animationDelay = Math.random() * 0.5 + 's';
+        document.body.appendChild(p);
+        setTimeout(() => p.remove(), 5000);
+    }
+}
+
+function shakeCard() {
+    const card = document.querySelector('.card');
+    card.classList.remove('shake');
+    void card.offsetWidth;   // restarts the animation
+    card.classList.add('shake');
+}
 
     function resetGame() {
         board = createBoard();
