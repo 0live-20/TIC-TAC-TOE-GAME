@@ -1,0 +1,31 @@
+position,depth,algorithm,nodes,time_s,best_score
+Empty board,1,minimax,9,2e-05,0
+Empty board,1,alpha-beta,9,2e-05,0
+Empty board,3,minimax,585,0.00169,0
+Empty board,3,alpha-beta,95,0.00034,0
+Empty board,5,minimax,18729,0.04838,0
+Empty board,5,alpha-beta,1078,0.00227,0
+Empty board,7,minimax,221625,0.82221,0
+Empty board,7,alpha-beta,10297,0.03962,0
+Empty board,9,minimax,549945,2.66791,0
+Empty board,9,alpha-beta,20865,0.11194,0
+After 1 move,1,minimax,8,3e-05,0
+After 1 move,1,alpha-beta,8,3e-05,0
+After 1 move,3,minimax,400,0.00195,0
+After 1 move,3,alpha-beta,76,0.00044,0
+After 1 move,5,minimax,7840,0.03375,0
+After 1 move,5,alpha-beta,643,0.00146,0
+After 1 move,7,minimax,42256,0.20691,0
+After 1 move,7,alpha-beta,2053,0.00676,0
+After 1 move,9,minimax,55504,0.27826,0
+After 1 move,9,alpha-beta,2458,0.01191,0
+Mid-game,1,minimax,5,2e-05,0
+Mid-game,1,alpha-beta,5,2e-05,0
+Mid-game,3,minimax,73,0.00033,0
+Mid-game,3,alpha-beta,25,0.00012,0
+Mid-game,5,minimax,185,0.0005,0
+Mid-game,5,alpha-beta,53,0.00014,0
+Mid-game,7,minimax,185,0.00095,0
+Mid-game,7,alpha-beta,53,0.00029,0
+Mid-game,9,minimax,185,0.00112,0
+Mid-game,9,alpha-beta,53,0.00028,0
