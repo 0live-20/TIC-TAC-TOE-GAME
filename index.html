@@ -118,6 +118,21 @@ box-shadow: 0 0 16px rgba(166, 227, 161, 0.6); }
     .cell, .card { animation: none !important; }
     .confetti { display: none; }
 }
+        .scoreboard {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #f9e2af;
+            margin-bottom: 10px;
+        }
+        #clear-btn {
+            background: none;
+            border: none;
+            color: #a6adc8;
+            font-size: 0.8rem;
+            text-decoration: underline;
+            cursor: pointer;
+            margin-bottom: 14px;
+        }
     </style>
 </head>
 <body>
@@ -147,6 +162,8 @@ box-shadow: 0 0 16px rgba(166, 227, 161, 0.6); }
     </div>
 
     <div class="stats" id="stats">Positions examined: 0</div>
+    <div class="scoreboard" id="scoreboard"></div>
+    <button id="clear-btn" onclick="clearScores()">Reset scores</button>
     <button id="reset-btn" onclick="resetGame()">Restart Game</button>
 </div>
 
@@ -295,14 +312,19 @@ box-shadow: 0 0 16px rgba(166, 227, 161, 0.6); }
             status.innerText = 'You win!';
             status.style.color = '#89b4fa';
             launchConfetti();
+            scores.win++; 
         } else if (res.winner === 'O') {
             status.innerText = 'AI wins!';
             status.style.color = '#f38ba8';
             shakeCard();
+            scores.loss++;
         } else {
             status.innerText = "It's a draw!";
             status.style.color = '#f9e2af';
+            scores.draw++;
         }
+        saveScores();
+        renderScores();
         updateUI();
     }
     function launchConfetti() {
@@ -325,6 +347,32 @@ function shakeCard() {
     void card.offsetWidth;   // restarts the animation
     card.classList.add('shake');
 }
+    // --- SCOREBOARD (saved in the browser) ---
+    let scores = { win: 0, draw: 0, loss: 0 };
+
+    function loadScores() {
+        try {
+            const saved = localStorage.getItem('ticTacToeScores');
+            if (saved) scores = JSON.parse(saved);
+        } catch (e) {}
+    }
+
+    function saveScores() {
+        try {
+            localStorage.setItem('ticTacToeScores', JSON.stringify(scores));
+        } catch (e) {}
+    }
+
+    function renderScores() {
+        document.getElementById('scoreboard').innerText =
+            `You ${scores.win} · Draws ${scores.draw} · AI ${scores.loss}`;
+    }
+
+    function clearScores() {
+        scores = { win: 0, draw: 0, loss: 0 };
+        saveScores();
+        renderScores();
+    }
 
     function resetGame() {
         board = createBoard();
@@ -337,6 +385,9 @@ function shakeCard() {
         updateUI();
     }
 
+    
+    loadScores();
+    renderScores();
     resetGame();
 </script>
 
