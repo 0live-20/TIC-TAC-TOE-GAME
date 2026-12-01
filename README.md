@@ -10,7 +10,6 @@ An AI player for Tic-Tac-Toe that uses the **minimax** algorithm with a depth li
 
 [Play in your browser](https://0live-20.github.io/TIC-TAC-TOE-GAME/)
 
-If the link does not load, make sure GitHub Pages is switched on (Settings, then Pages) and that the web page is named `index.html`.
 
 ## Features
 
@@ -123,9 +122,9 @@ Full data: `results/results.csv`. Charts: `results/nodes_vs_depth.png` and
 
 ## Demo videos
 
-- [Hard: AI blocks the human](01_12_2026, 00_43_02 - Screen - Video Project 3.webm)
-- [Medium: full game ending in a draw](01_12_2026, 00_54_46 - Screen - Video Project 3.webm)
-- [Easy: AI beaten](01_12_2026, 01_01_37 - Screen - Video Project 5.webm)
+- [Hard: AI blocks the human](Ai blocks the third box.mov)
+- [Medium: full game](01_12_2026, 01_05_38 - Screen - Video Project 6.webm)
+- [Easy: AI beaten](Hard Draw.mov)
 
 ## Team
 
@@ -136,4 +135,4 @@ Full data: `results/results.csv`. Charts: `results/nodes_vs_depth.png` and
 
 ## Report
 
-The full report is in the `report/` folder: [].# TIC-TAC-TOE-GAME
+The full report is in the `report/` folder.
